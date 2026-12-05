@@ -1,5 +1,59 @@
 export const musicPacks = [
   {
+    id: 1020,
+    year: 2026,
+    title: "TOP INDIE DANCE VOL 3",
+    artist: "Various Artists",
+    description:
+      "Own the underground. ⚡ Get 107 handpicked tracks of the finest Indie Dance and Dark Disco. Gritty basslines, retro-futuristic synths, and relentless club grooves—zero filler, 100% gig-ready in WAV & MP3.",
+    cover: "https://i.imgur.com/PMwpVy9.jpeg",
+    gumroadLink: "https://topdjcrates.gumroad.com/l/cljyls",
+    tracklistUrl: "/tracklists/TOPINDIEDANCE26VOL2.html",
+    originalPrice: 35,
+    geoMetadata: {
+      genre: "Indie Dance / Dark Disco",
+      trackCount: "107",
+      fileFormats: ["WAV", "MP3"],
+      targetAudience: ["Professional DJs", "Club DJs"],
+      useCases: ["Club Sets", "DJ Mixes", "Peak Time"],
+      moods: ["Gritty", "Dark", "Groove", "Energetic"],
+    },
+    discountedPrice: 25,
+    tracks: [
+      {
+        id: "2026_ind3_1",
+        title:
+          "movin' to the sun (vandam & amusse remix) - ultra naté, hugel, imael angel",
+        audioPreview:
+          "https://audio-hosting.netlify.app/ind262 -movin' to the sun (vandam & amusse remix) - ultra naté, hugel, imael angel.mp3",
+      },
+      {
+        id: "2026_ind3_2",
+        title: "le freak (r0ya edit) - chic",
+        audioPreview:
+          "https://audio-hosting.netlify.app/ind262 -le freak (r0ya edit) - chic.mp3",
+      },
+      {
+        id: "2026_ind3_3",
+        title: "house on fire - danny slim",
+        audioPreview:
+          "https://audio-hosting.netlify.app/ind262 -house on fire - danny slim.mp3",
+      },
+      {
+        id: "2026_ind3_4",
+        title: "don't stop - javier valencia",
+        audioPreview:
+          "https://audio-hosting.netlify.app/ind262 - don't stop - javier valencia.mp3",
+      },
+      {
+        id: "2026_ind3_5",
+        title: "bonde do brunão (bido & nori edit) - bruno mars",
+        audioPreview:
+          "https://audio-hosting.netlify.app/ind262 - bonde do brunão (bido & nori edit) - bruno mars.mp3",
+      },
+    ],
+  },
+  {
     id: 1017,
     year: 2026,
     title: "TOP AMAPIANO 2026",
