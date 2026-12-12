@@ -202,25 +202,25 @@ export default function VideoCratesPage({
           </>
         ) : (
           <>
-            <title>Premium VJ & Video DJ Crates | TOP DJ CRATES (40% OFF Code: LMS26)</title>
+            <title>Premium VJ & Video DJ Crates | TOP DJ CRATES</title>
             <meta 
               name="description" 
-              content="Elevate your visual sets with premium high-definition VJ video crates. Meticulously compiled music videos and custom edits formatted perfectly in MP4. Use code LMS26 for 40% OFF!" 
+              content="Elevate your visual sets with premium high-definition VJ video crates. Meticulously compiled music videos and custom edits formatted perfectly in MP4 for Virtual DJ and Serato Video." 
             />
 
             {/* Default Open Graph / Facebook */}
             <meta property="og:type" content="website" />
             <meta property="og:url" content={shareUrl || 'https://topdjcrates.com/video-dj-crates'} />
-            <meta property="og:title" content="Premium VJ & Video DJ Crates | TOP DJ CRATES (40% OFF Code: LMS26)" />
-            <meta property="og:description" content="Elevate your visual sets with premium high-definition VJ video crates. Meticulously compiled music videos and custom edits formatted perfectly in MP4. Use code LMS26 for 40% OFF!" />
+            <meta property="og:title" content="Premium VJ & Video DJ Crates | TOP DJ CRATES" />
+            <meta property="og:description" content="Elevate your visual sets with premium high-definition VJ video crates. Meticulously compiled music videos and custom edits formatted perfectly in MP4 for Virtual DJ and Serato Video." />
             <meta property="og:image" content="https://i.imgur.com/30xrVla.png" />
             <meta property="og:site_name" content="TOP DJ CRATES" />
 
             {/* Default Twitter Card */}
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:url" content={shareUrl || 'https://topdjcrates.com/video-dj-crates'} />
-            <meta name="twitter:title" content="Premium VJ & Video DJ Crates | TOP DJ CRATES (40% OFF Code: LMS26)" />
-            <meta name="twitter:description" content="Elevate your visual sets with premium high-definition VJ video crates. Meticulously compiled music videos and custom edits formatted perfectly in MP4. Use code LMS26 for 40% OFF!" />
+            <meta name="twitter:title" content="Premium VJ & Video DJ Crates | TOP DJ CRATES" />
+            <meta name="twitter:description" content="Elevate your visual sets with premium high-definition VJ video crates. Meticulously compiled music videos and custom edits formatted perfectly in MP4 for Virtual DJ and Serato Video." />
             <meta name="twitter:image" content="https://i.imgur.com/30xrVla.png" />
           </>
         )}

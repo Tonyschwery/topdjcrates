@@ -1,5 +1,28 @@
 export const musicPacks = [
   {
+    id: 1021,
+    year: 2026,
+    title: "ALL YOU NEED FOR NYE 2026",
+    artist: "Various Artists",
+    description:
+      "Own the biggest night of the year from start to finish.  Get 7 full TopDJCrates packs featuring 700+ handpicked tracks across Transitions, Dance Mashups, Oriental & Arabic Remixes, Afro-House, Disco Reprise, and Latino House. Everything you need to carry the night in one high-value, 100% gig-ready bundle.",
+    cover: "https://i.imgur.com/QP96El6.jpeg",
+    badge: "NYE 2026",
+    geoMetadata: {
+      genre: "Dance",
+      trackCount: "700+",
+      fileFormats: ["WAV", "MP3"],
+      targetAudience: ["Professional DJs", "Club DJs", "Event DJs"],
+      useCases: ["NYE", "Club Sets", "DJ Mixes", "Peak Time", "Open Format"],
+      moods: ["Energetic", "Festive", "Danceable", "Celebratory"],
+    },
+    buttonText: "Get Bundle",
+    gumroadLink: "https://topdjcrates.gumroad.com/l/qhfdys",
+    originalPrice: 175,
+    discountedPrice: 99,
+    tracks: [],
+  },
+  {
     id: 1020,
     year: 2026,
     title: "TOP INDIE DANCE VOL 3",

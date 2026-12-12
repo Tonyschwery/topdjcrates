@@ -1,7 +1,7 @@
 import React from 'react';
 
 // This is the component for the promotional pop-up
-const PromoPopup = ({ onClose, title, subtitle, image, purchaseLink, buttonText }) => {
+const PromoPopup = ({ onClose, badge, title, subtitle, image, purchaseLink, buttonText }) => {
   return (
     // This div creates the fixed position at the bottom right of the screen
     <div className="fixed bottom-5 right-5 z-50 animate-fade-in-up max-w-sm w-full px-4 sm:px-0">
@@ -9,7 +9,7 @@ const PromoPopup = ({ onClose, title, subtitle, image, purchaseLink, buttonText 
         
         {/* Pulsing Crate Badge */}
         <span className="bg-gold text-background font-black text-[9px] tracking-widest uppercase px-2.5 py-0.5 rounded-full absolute -top-2 left-6 shadow-[0_0_15px_rgba(212,175,55,0.5)] animate-pulse">
-          🔥 Best Seller
+          {badge || "🔥 Best Seller"}
         </span>
 
         {/* Close button */}

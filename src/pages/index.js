@@ -15,7 +15,7 @@ export default function Home({ musicPacks = [], latestPosts = [] }) {
         <title>TOP DJ CRATES | Buy Curated DJ Music Packs & Crates (WAV & MP3 Download)</title>
         <meta 
           name="description" 
-          content="Use coupon code LMS26 for 40% OFF! Download handpicked, gig-ready DJ crates in WAV & MP3 for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Reggaeton, Arabic/Oriental, Latin House & Wedding sets. Ready for Rekordbox, Serato & Virtual DJ."
+          content="Download handpicked, gig-ready DJ crates in WAV & MP3 for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Indie Dance, Reggaeton, Arabic/Oriental, Latin House & Wedding sets. Ready for Rekordbox, Serato & Virtual DJ."
         />
         <meta
           name="keywords"
@@ -27,7 +27,7 @@ export default function Home({ musicPacks = [], latestPosts = [] }) {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://topdjcrates.com/" />
         <meta property="og:title" content="TOP DJ CRATES | Buy Curated DJ Music Packs & Crates (WAV & MP3 Download)" />
-        <meta property="og:description" content="Download handpicked, gig-ready DJ crates in WAV & MP3 for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Reggaeton, Arabic/Oriental & Open Format DJs. Use code LMS26 for 40% OFF!" />
+        <meta property="og:description" content="Download handpicked, gig-ready DJ crates in WAV & MP3 for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Indie Dance, Reggaeton, Arabic/Oriental & Open Format DJs." />
         <meta property="og:image" content="https://i.imgur.com/c2EkBbU.jpeg" />
         <meta property="og:site_name" content="TOP DJ CRATES" />
 
@@ -35,7 +35,7 @@ export default function Home({ musicPacks = [], latestPosts = [] }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://topdjcrates.com/" />
         <meta name="twitter:title" content="TOP DJ CRATES | Buy Curated DJ Music Packs & Crates (WAV & MP3 Download)" />
-        <meta name="twitter:description" content="Download handpicked, gig-ready DJ crates in WAV & MP3 for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Reggaeton, Arabic/Oriental & Open Format DJs. Use code LMS26 for 40% OFF!" />
+        <meta name="twitter:description" content="Download handpicked, gig-ready DJ crates in WAV & MP3 for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Indie Dance, Reggaeton, Arabic/Oriental & Open Format DJs." />
         <meta name="twitter:image" content="https://i.imgur.com/c2EkBbU.jpeg" />
 
         {/* Organization & WebSite Structured Data */}

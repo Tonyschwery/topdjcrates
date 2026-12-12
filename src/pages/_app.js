@@ -8,7 +8,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PromoPopup from '@/components/PromoPopup';
 import SocialProofPopup from '@/components/SocialProofPopup';
-import CountdownBanner from '@/components/CountdownBanner';
 import { musicPacks as initialMusicPacks } from '@/data/musicPacks';
 
 const sampleNames = [
@@ -188,7 +187,7 @@ function MyApp({ Component, pageProps }) {
     }
   }, []);
 
-  const promoCrate = musicPacks.find(pack => pack.id === 1001);
+  const promoCrate = musicPacks.find(pack => pack.id === 1021);
 
   const sharedProps = {
     musicPacks,
@@ -244,7 +243,6 @@ function MyApp({ Component, pageProps }) {
         `}
       </Script>
       <div className="min-h-screen bg-background text-text font-sans antialiased">
-        <CountdownBanner />
         <Header />
         <main className="container mx-auto bg-vinyl-grooves">
           <AnimatePresence mode="wait">
@@ -263,11 +261,12 @@ function MyApp({ Component, pageProps }) {
         {showPopup && promoCrate && (
           <PromoPopup
             onClose={() => setShowPopup(false)}
+            badge="🥂 NYE 2026 Special"
             title={promoCrate.title}
-            subtitle="Our Best-Selling Crate! Get it now!"
+            subtitle="7 Full Packs (700+ Tracks) — Only $99!"
             image={promoCrate.cover}
             purchaseLink={promoCrate.gumroadLink}
-            buttonText="Get It Now"
+            buttonText="Get NYE Bundle"
           />
         )}
         <SocialProofPopup 
