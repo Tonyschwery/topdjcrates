@@ -88,9 +88,11 @@ export function getSortedPostsMeta() {
  * Every slug, shaped for getStaticPaths.
  */
 export function getAllPostSlugs() {
-  return readAllPostFiles().map(({ slug }) => ({
-    params: { slug },
-  }));
+  return readAllPostFiles()
+    .filter(({ data }) => data.draft !== true)
+    .map(({ slug }) => ({
+      params: { slug },
+    }));
 }
 
 /**
@@ -98,7 +100,7 @@ export function getAllPostSlugs() {
  * Returns null if the slug doesn't exist.
  */
 export async function getPostData(slug) {
-  const post = readAllPostFiles().find((entry) => entry.slug === slug);
+  const post = readAllPostFiles().find((entry) => entry.slug === slug && entry.data.draft !== true);
 
   if (!post) {
     return null;

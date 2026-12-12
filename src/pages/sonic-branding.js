@@ -82,14 +82,15 @@ const SonicBranding = () => {
         <meta property="og:url" content="https://topdjcrates.com/sonic-branding" />
         <meta property="og:title" content="Sonic Branding & Remote Music Curation | TopDJCrates" />
         <meta property="og:description" content="Expert music curation for luxury venues worldwide. We handle your brand's sound so you can focus on your business." />
-        <meta property="og:image" content="https://topdjcrates.com/og-sonic-branding.jpg" />
+        <meta property="og:image" content="https://topdjcrates.com/LOGO.png" />
+        <meta property="og:site_name" content="TOP DJ CRATES" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://topdjcrates.com/sonic-branding" />
         <meta name="twitter:title" content="Sonic Branding & Remote Music Curation | TopDJCrates" />
         <meta name="twitter:description" content="Expert music curation for luxury venues worldwide. We handle your brand's sound so you can focus on your business." />
-        <meta name="twitter:image" content="https://topdjcrates.com/og-sonic-branding.jpg" />
+        <meta name="twitter:image" content="https://topdjcrates.com/LOGO.png" />
 
         {/* Structured Data (JSON-LD) */}
         <script

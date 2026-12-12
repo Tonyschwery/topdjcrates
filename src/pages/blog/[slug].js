@@ -57,7 +57,7 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
                     url: 'https://topdjcrates.com/',
                     logo: {
                       '@type': 'ImageObject',
-                      url: 'https://i.imgur.com/c2EkBbU.jpeg',
+                      url: 'https://topdjcrates.com/LOGO.png',
                     },
                   },
                   mainEntityOfPage: {

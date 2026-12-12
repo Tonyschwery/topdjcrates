@@ -58,6 +58,6 @@ Use it as a **sandbox**, not a foundation. Sketch there, then build the version 
 
 The DJs getting the most mileage out of 2026's mashup and acapella-out trend aren't the ones with the fanciest AI plugin. They're the ones who did the boring work ahead of time — clean, properly gridded WAV acapellas and instrumentals sitting in Rekordbox, keyed and BPM-matched, ready to drag in and blend without a second thought.
 
-That's the whole idea behind a **TOP DJ CRATES** pack. Every acapella, instrumental, and transition-ready WAV in our crates is handpicked and studio-sourced — no algorithmic guesswork, no bleed, no surprises when you push the fader up in front of three hundred people. You still get to be creative live. You just don't have to gamble the foundation.
+That's the whole idea behind a **TOP DJ CRATES** pack like [TOP DANCE MASHUP & EDITS 2026](https://topdjcrates.com/music?crate=1006) or [TOP DJ TRANSITIONS 2026](https://topdjcrates.com/music?crate=1007). Every edit and transition-ready WAV in our [crate library](https://topdjcrates.com/music) is handpicked and club-tested — no algorithmic guesswork, no bleed, no surprises when you push the fader up in front of three hundred people. You still get to be creative live. You just don't have to gamble the foundation.
 
 Drag it in, drop it on the grid, and play it like you already know it's going to land — because you tested it before the gig, not during it.

@@ -63,25 +63,26 @@ export default function MusicPage({
     return packGenre === targetGenre;
   });
 
-  // Scroll to specific crate when URL has query parameter
+  // Scroll to spotlight top or fallback crate when URL has query parameter
   useEffect(() => {
     if (router.isReady && router.query.crate) {
+      if (sharedCrate && sharedCrate.id === parseInt(router.query.crate)) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       const crateId = parseInt(router.query.crate);
       const crateElement = crateRefs.current[crateId];
 
       if (crateElement) {
-        // Small delay to ensure page is rendered
         setTimeout(() => {
           crateElement.scrollIntoView({
             behavior: 'smooth',
             block: 'center'
           });
-          // Update URL without query param after scrolling (optional)
-          // router.replace('/music', undefined, { shallow: true });
         }, 300);
       }
     }
-  }, [router.isReady, router.query.crate]);
+  }, [router.isReady, router.query.crate, sharedCrate]);
 
   // Auto-scroll to results when genre filter changes
   useEffect(() => {
@@ -183,7 +184,10 @@ export default function MusicPage({
             <meta property="og:description" content={sharedCrate.description} />
             <meta property="og:image" content={sharedCrate.cover} />
             <meta property="og:image:secure_url" content={sharedCrate.cover} />
-            <meta property="og:image:type" content="image/png" />
+            <meta
+              property="og:image:type"
+              content={/\.jpe?g(\?|$)/i.test(sharedCrate.cover || '') ? 'image/jpeg' : 'image/png'}
+            />
             <meta property="og:image:width" content="1200" />
             <meta property="og:image:height" content="630" />
             <meta property="og:site_name" content="TOP DJ CRATES" />
@@ -235,8 +239,48 @@ export default function MusicPage({
         <link rel="canonical" href={shareUrl || 'https://topdjcrates.com/music'} />
       </Head>
       <div className="px-4 py-16">
-        <section className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-4">The Best DJ Crates Online</h1>
+        {sharedCrate ? (
+          <section className="max-w-4xl mx-auto mb-20">
+            <div className="text-center mb-8">
+              <span className="inline-block bg-gold/15 border border-gold/40 text-gold text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full mb-4">
+                {sharedCrate.geoMetadata?.genre || 'Curated DJ Crate'}
+                {sharedCrate.geoMetadata?.trackCount ? ` • ${sharedCrate.geoMetadata.trackCount} Tracks` : ''}
+                {' • WAV & MP3'}
+              </span>
+              <h1 className="text-3xl md:text-5xl font-extrabold text-primary mb-4">
+                {sharedCrate.title}
+              </h1>
+              <p className="text-base md:text-lg text-gray-300 max-w-2xl mx-auto">
+                {sharedCrate.description}
+              </p>
+            </div>
+            <div className="max-w-md mx-auto">
+              <MusicCard
+                pack={sharedCrate}
+                onPreview={handlePreview}
+                currentPlayingAudioUrl={currentlyPlayingAudioUrl}
+                currentTrackProgress={currentTrackProgress}
+                currentTrackDuration={currentTrackDuration}
+                onSeek={handleSeek}
+              />
+            </div>
+            <div className="text-center mt-8">
+              <a
+                href="#all-crates"
+                className="text-sm font-bold text-gold hover:underline underline-offset-4"
+              >
+                Browse All Curated DJ Crates &darr;
+              </a>
+            </div>
+          </section>
+        ) : null}
+
+        <section id="all-crates" className="text-center mb-16">
+          {sharedCrate ? (
+            <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-4">Explore All Curated DJ Crates</h2>
+          ) : (
+            <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-4">The Best DJ Crates Online</h1>
+          )}
           <p className="text-lg md:text-xl text-text max-w-2xl mx-auto">High-quality, curated music for professional DJs. Stop searching and start playing.</p>
         </section>
 
@@ -318,9 +362,9 @@ export default function MusicPage({
                       <div className="w-full border-t border-gray-700"></div>
                     </div>
                     <div className="relative bg-background px-4">
-                      <span className="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-wider border-2 border-primary px-6 py-2 rounded-full shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                      <h2 className="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-wider border-2 border-primary px-6 py-2 rounded-full shadow-[0_0_15px_rgba(212,175,55,0.3)]">
                         🔥 2026 Releases
-                      </span>
+                      </h2>
                     </div>
                   </div>
 
@@ -354,9 +398,9 @@ export default function MusicPage({
                     <div className="w-full border-t border-gray-700"></div>
                   </div>
                   <div className="relative bg-background px-4">
-                    <h3 className="text-xl font-bold text-gray-400 uppercase tracking-widest">
+                    <h2 className="text-xl font-bold text-gray-400 uppercase tracking-widest">
                       Previous Releases
-                    </h3>
+                    </h2>
                   </div>
                 </div>
               )}
@@ -395,6 +439,9 @@ export default function MusicPage({
 
 // Server-side props to generate proper meta tags for social sharing
 export async function getServerSideProps(context) {
+  const { res } = context;
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
   const { crate } = context.query;
   const baseUrl = 'https://topdjcrates.com';
 

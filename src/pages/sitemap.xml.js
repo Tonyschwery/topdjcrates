@@ -16,7 +16,7 @@ function generateSiteMap(packs, videoPacks, posts) {
     '/blog'
   ];
 
-  const currentDate = new Date().toISOString();
+  const stableLastMod = (posts && posts[0]?.date) || '2026-12-05T00:00:00.000Z';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -26,7 +26,7 @@ function generateSiteMap(packs, videoPacks, posts) {
          return `
        <url>
            <loc>${BASE_URL}${path}</loc>
-           <lastmod>${currentDate}</lastmod>
+           <lastmod>${stableLastMod}</lastmod>
            <changefreq>weekly</changefreq>
            <priority>${path === '' ? '1.0' : '0.8'}</priority>
        </url>
@@ -39,7 +39,7 @@ function generateSiteMap(packs, videoPacks, posts) {
          return `
        <url>
            <loc>${BASE_URL}/music?crate=${id}</loc>
-           <lastmod>${currentDate}</lastmod>
+           <lastmod>${stableLastMod}</lastmod>
            <changefreq>weekly</changefreq>
            <priority>0.7</priority>
        </url>
@@ -52,7 +52,7 @@ function generateSiteMap(packs, videoPacks, posts) {
          return `
        <url>
            <loc>${BASE_URL}/video-dj-crates?crate=${id}</loc>
-           <lastmod>${currentDate}</lastmod>
+           <lastmod>${stableLastMod}</lastmod>
            <changefreq>weekly</changefreq>
            <priority>0.7</priority>
        </url>
@@ -65,7 +65,7 @@ function generateSiteMap(packs, videoPacks, posts) {
          return `
        <url>
            <loc>${BASE_URL}/blog/${slug}</loc>
-           <lastmod>${date || currentDate}</lastmod>
+           <lastmod>${date || stableLastMod}</lastmod>
            <changefreq>monthly</changefreq>
            <priority>0.8</priority>
        </url>
@@ -87,6 +87,7 @@ export async function getServerSideProps({ res }) {
   const sitemap = generateSiteMap(musicPacks, videomusicPacks, posts);
 
   // Set response headers and write raw XML sitemap
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.setHeader('Content-Type', 'text/xml');
   res.write(sitemap);
   res.end();

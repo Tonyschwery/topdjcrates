@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { getSortedPostsMeta } from '@/lib/posts';
 import { formatPostDate } from '@/lib/formatDate';
 
 export default function BlogPage({ posts = [] }) {
+  const [selectedGenre, setSelectedGenre] = useState('All');
+
+  const genres = ['All', ...new Set(posts.map((p) => p.genre).filter(Boolean)).values()];
+  const visiblePosts = selectedGenre === 'All'
+    ? posts
+    : posts.filter((p) => p.genre === selectedGenre);
+
   return (
     <>
       <Head>
@@ -24,7 +31,7 @@ export default function BlogPage({ posts = [] }) {
         <meta property="og:url" content="https://topdjcrates.com/blog" />
         <meta property="og:title" content="DJ Crates Blog — Mixing Guides & 2026 Crate Releases | TOP DJ CRATES" />
         <meta property="og:description" content="Practical DJ mixing guides, BPM transition blueprints, and 2026 crate spotlights for working club, lounge, and event DJs." />
-        <meta property="og:image" content="https://i.imgur.com/c2EkBbU.jpeg" />
+        <meta property="og:image" content="https://topdjcrates.com/LOGO.png" />
         <meta property="og:site_name" content="TOP DJ CRATES" />
 
         {/* Twitter Card */}
@@ -32,7 +39,28 @@ export default function BlogPage({ posts = [] }) {
         <meta name="twitter:url" content="https://topdjcrates.com/blog" />
         <meta name="twitter:title" content="DJ Crates Blog — Mixing Guides & 2026 Crate Releases | TOP DJ CRATES" />
         <meta name="twitter:description" content="Practical DJ mixing guides, BPM transition blueprints, and 2026 crate spotlights for working club, lounge, and event DJs." />
-        <meta name="twitter:image" content="https://i.imgur.com/c2EkBbU.jpeg" />
+        <meta name="twitter:image" content="https://topdjcrates.com/LOGO.png" />
+
+        {/* Blog Collection Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Blog',
+              name: 'TOP DJ CRATES Blog',
+              url: 'https://topdjcrates.com/blog',
+              description:
+                'Practical DJ mixing guides, BPM transition blueprints, and crate spotlights for working club, lounge, and event DJs.',
+              publisher: {
+                '@type': 'Organization',
+                '@id': 'https://topdjcrates.com/#organization',
+                name: 'TOP DJ CRATES',
+                url: 'https://topdjcrates.com/',
+              },
+            }),
+          }}
+        />
       </Head>
 
       <div className="px-4 py-16 max-w-6xl mx-auto">
@@ -46,13 +74,32 @@ export default function BlogPage({ posts = [] }) {
           </p>
         </section>
 
+        {/* Genre Filter Pills */}
+        {genres.length > 1 && (
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {genres.map((genre) => (
+              <button
+                key={genre}
+                onClick={() => setSelectedGenre(genre)}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors border ${
+                  selectedGenre === genre
+                    ? 'bg-gold text-zinc-950 border-gold'
+                    : 'bg-zinc-900/70 text-gray-300 border-zinc-800 hover:border-gold/60'
+                }`}
+              >
+                {genre}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* ============================================================
             LOCAL POSTS (src/posts/*.md)
             ============================================================ */}
-        {posts.length > 0 ? (
+        {visiblePosts.length > 0 ? (
           <section>
             <div className="grid gap-6 md:grid-cols-2">
-              {posts.map((post) => (
+              {visiblePosts.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
@@ -69,9 +116,9 @@ export default function BlogPage({ posts = [] }) {
                   )}
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-primary mb-2 leading-snug group-hover:text-gold transition-colors">
+                    <h2 className="text-xl font-bold text-primary mb-2 leading-snug group-hover:text-gold transition-colors">
                       {post.title}
-                    </h3>
+                    </h2>
 
                     {post.date && (
                       <time

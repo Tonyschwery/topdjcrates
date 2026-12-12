@@ -50,7 +50,7 @@ export default function Home({ musicPacks = [], latestPosts = [] }) {
                   '@id': 'https://topdjcrates.com/#organization',
                   name: 'TOP DJ CRATES',
                   url: 'https://topdjcrates.com/',
-                  logo: 'https://i.imgur.com/c2EkBbU.jpeg',
+                  logo: 'https://topdjcrates.com/LOGO.png',
                   description:
                     'Curated, club-ready WAV and MP3 DJ music packs and video DJ crates for professional DJs across Afro House, Amapiano, Tech House, Melodic House, Disco/Funk, Reggaeton, Arabic/Oriental, Latin House, and Open Format.',
                   email: 'topdjcrates@proton.me',

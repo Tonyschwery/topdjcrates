@@ -53,6 +53,6 @@ If you're rethinking your setup, don't rip everything out overnight. Build a hyb
 
 Pools aren't going away, and for chasing this week's viral record, they still have a place. But your **core crate — the tracks you build a set around** — shouldn't live at the mercy of a monthly invoice.
 
-That's the whole idea behind TOP DJ CRATES. Every pack is **handpicked, properly tagged, and cut with real intro/outro edits** — BPM and Camelot key locked in before it ever hits your drive. You buy it once. You own it. No subscription clock running out on your library the week before a big gig.
+That's the whole idea behind [TOP DJ CRATES](https://topdjcrates.com/music). Every pack — from [DANCEFLOOR WEAPONS](https://topdjcrates.com/music?crate=17) to the all-in-one [I WANT THEM ALL !](https://topdjcrates.com/music?crate=16) bundle — is **handpicked, properly tagged, and cut with real intro/outro edits**, with BPM and Camelot key locked in before it ever hits your drive. You buy it once. You own it. No subscription clock running out on your library the week before a big gig.
 
 Drag it into Rekordbox, Serato, or Virtual DJ. Drop it in your set. Play it — this year, next year, whenever you need it.

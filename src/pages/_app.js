@@ -202,7 +202,19 @@ function MyApp({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', 'name': 'TOP DJ CRATES', 'url': 'https://www.topdjcrates.com', 'logo': 'https://www.topdjcrates.com/logo.png', }), }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              '@id': 'https://topdjcrates.com/#organization',
+              name: 'TOP DJ CRATES',
+              url: 'https://topdjcrates.com/',
+              logo: 'https://topdjcrates.com/LOGO.png',
+            }),
+          }}
+        />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5306322008183785" crossOrigin="anonymous"></script>
         <noscript>
           <img height="1" width="1" style={{display: 'none'}} src="https://www.facebook.com/tr?id=1295511112023946&ev=PageView&noscript=1"/>

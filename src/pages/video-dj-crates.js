@@ -144,6 +144,16 @@ export default function VideoCratesPage({
       }
     }));
 
+    if (sharedCrate) {
+      const singleSchema = productSchemas.find(p => p.sku === sharedCrate.id.toString());
+      if (singleSchema) {
+        return JSON.stringify({
+          '@context': 'https://schema.org',
+          ...singleSchema,
+        });
+      }
+    }
+
     const itemListSchema = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -169,13 +179,16 @@ export default function VideoCratesPage({
             <meta name="description" content={sharedCrate.description} />
 
             {/* Open Graph / Facebook */}
-            <meta property="og:type" content="website" />
+            <meta property="og:type" content="product" />
             <meta property="og:url" content={shareUrl} />
             <meta property="og:title" content={`${sharedCrate.title} | Premium VJ Video Crates | TOP DJ CRATES`} />
             <meta property="og:description" content={sharedCrate.description} />
             <meta property="og:image" content={sharedCrate.cover} />
             <meta property="og:image:secure_url" content={sharedCrate.cover} />
-            <meta property="og:image:type" content="image/png" />
+            <meta
+              property="og:image:type"
+              content={/\.jpe?g(\?|$)/i.test(sharedCrate.cover || '') ? 'image/jpeg' : 'image/png'}
+            />
             <meta property="og:image:width" content="1200" />
             <meta property="og:image:height" content="630" />
             <meta property="og:site_name" content="TOP DJ CRATES" />
@@ -441,6 +454,9 @@ export default function VideoCratesPage({
 
 // Server-side props to generate proper meta tags for social sharing
 export async function getServerSideProps(context) {
+  const { res } = context;
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
   const { crate } = context.query;
   const baseUrl = 'https://topdjcrates.com';
 

@@ -59,6 +59,21 @@ export default function ContactPage({ musicPacks = [] }) {
         <title>Contact TOP DJ CRATES | DJ Crates & Custom Mix Support</title>
         <meta name="description" content="Questions about our DJ crates, downloads, or a custom mix request? Reach the TOP DJ CRATES team directly — we usually reply within 24 hours." />
         <link rel="canonical" href="https://topdjcrates.com/contact" />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://topdjcrates.com/contact" />
+        <meta property="og:title" content="Contact TOP DJ CRATES | DJ Crates & Custom Mix Support" />
+        <meta property="og:description" content="Questions about our DJ crates, downloads, or a custom mix request? Reach the TOP DJ CRATES team directly." />
+        <meta property="og:image" content="https://topdjcrates.com/LOGO.png" />
+        <meta property="og:site_name" content="TOP DJ CRATES" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content="https://topdjcrates.com/contact" />
+        <meta name="twitter:title" content="Contact TOP DJ CRATES | DJ Crates & Custom Mix Support" />
+        <meta name="twitter:description" content="Questions about our DJ crates, downloads, or a custom mix request? Reach the TOP DJ CRATES team directly." />
+        <meta name="twitter:image" content="https://topdjcrates.com/LOGO.png" />
       </Head>
       <div className="px-4 py-16">
         <section id="contact" className="text-center">

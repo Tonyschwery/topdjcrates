@@ -110,6 +110,6 @@ The DJs getting rebooked in 2026 aren't the ones with the biggest libraries. **T
 
 Genres moved. Formats matter more than ever. And digging for all of this yourself — track by track, edit by edit, checking every intro length and every key tag — is dozens of hours you could spend actually playing.
 
-That's the entire reason we build crates. **Handpicked, high-quality WAV files**, DJ-ready, sorted, and tested — straight into Rekordbox, Serato, Virtual DJ, or whatever you run.
+That's the entire reason we build crates — from [TOP AFRO HOUSE VOL 7](https://topdjcrates.com/music?crate=1010) and [TOP AMAPIANO 2026](https://topdjcrates.com/music?crate=1017) to [TOP TECH HOUSE 2026 VOL :1](https://topdjcrates.com/music?crate=999) and [TOP DJ TRANSITIONS 2026](https://topdjcrates.com/music?crate=1007). **Handpicked, high-quality WAV files**, DJ-ready, sorted, and tested — straight into Rekordbox, Serato, Virtual DJ, or whatever you run. [Browse the full crate library](https://topdjcrates.com/music) and build your core bag.
 
 **Drag, drop, and play.**
