@@ -23,6 +23,59 @@ export const musicPacks = [
     tracks: [],
   },
   {
+    id: 1022,
+    year: 2026,
+    title: "TOP ARABIC HOUSE 2026",
+    artist: "Various Artists",
+    description:
+      "Own the biggest crossover sound of the year. 🕌 Get 66 handpicked tracks blending hypnotic Arabic vocals and Oriental melodies with driving, modern House basslines. Zero filler, 100% gig-ready in WAV & MP3.",
+    cover: "https://i.imgur.com/IlysfZj.jpeg",
+    gumroadLink: "https://topdjcrates.gumroad.com/l/llelzv",
+    tracklistUrl: "/tracklists/TOPARABICHOUSE2026.html",
+    originalPrice: 35,
+    geoMetadata: {
+      genre: "Arabic/Oriental",
+      trackCount: "66",
+      fileFormats: ["WAV", "MP3"],
+      targetAudience: ["Professional DJs", "Club DJs"],
+      useCases: ["Club Sets", "DJ Mixes", "Warm-up", "Peak Time"],
+      moods: ["Hypnotic", "Groovy", "Driving", "Oriental"],
+    },
+    discountedPrice: 25,
+    tracks: [
+      {
+        id: "2026_ah26_1",
+        title: "aleik ya sidi (xav edit)",
+        audioPreview:
+          "https://audio-hosting.netlify.app/arabichouse26 - aleik ya sidi (xav edit).mp3",
+      },
+      {
+        id: "2026_ah26_2",
+        title: "amr diab - ya baba ( yamm remix 2026 )",
+        audioPreview:
+          "https://audio-hosting.netlify.app/arabichouse26 - amr diab - ya baba ( yamm remix 2026 ).mp3",
+      },
+      {
+        id: "2026_ah26_3",
+        title: "bele bele - aiwaska, g.zamora",
+        audioPreview:
+          "https://audio-hosting.netlify.app/arabichouse26 -bele bele - aiwaska, g.zamora.mp3",
+      },
+      {
+        id: "2026_ah26_4",
+        title: "hadid - hugel, grossomoddo, sphynx",
+        audioPreview:
+          "https://audio-hosting.netlify.app/arabichouse26 -hadid - hugel, grossomoddo, sphynx.mp3",
+      },
+      {
+        id: "2026_ah26_5",
+        title: "mundian to bach ke (ralmm remix) - stephanie (hu), robxdan",
+        audioPreview:
+          "https://audio-hosting.netlify.app/arabichouse26 -mundian to bach ke (ralmm remix) - stephanie (hu), robxdan.mp3",
+      },
+    ],
+  },
+  {
     id: 1020,
     year: 2026,
     title: "TOP INDIE DANCE VOL 3",
