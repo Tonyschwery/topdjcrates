@@ -13,7 +13,7 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
   return (
     <>
       <Head>
-        <title>{`${post.title} | TOP DJ CRATES`}</title>
+        <title>{post.title.length > 52 ? post.title : `${post.title} | TOP DJ CRATES`}</title>
         <meta name="description" content={post.excerpt} />
         {post.keywords && <meta name="keywords" content={post.keywords} />}
         <link rel="canonical" href={canonical} />
@@ -129,6 +129,9 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
           <img
             src={post.image}
             alt={post.imageAlt || post.title}
+            width={1024}
+            height={1024}
+            fetchPriority="high"
             className="w-full aspect-video object-cover rounded-2xl border border-zinc-800/80 shadow-2xl mb-12"
             loading="eager"
           />

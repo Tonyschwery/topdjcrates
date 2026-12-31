@@ -195,6 +195,8 @@ const MusicCard = ({ pack, onPreview, currentPlayingAudioUrl, currentTrackProgre
             <img
               src={pack.cover}
               alt={`${pack.title} — ${pack.geoMetadata?.genre || 'Curated'} DJ Crate (WAV & MP3)`}
+              width={800}
+              height={800}
               loading="lazy"
               className="w-full aspect-square object-cover rounded-md mb-4"
             />

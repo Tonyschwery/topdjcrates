@@ -17,8 +17,10 @@ const Header = () => {
         <Link href="/" legacyBehavior>
           <a className="flex items-center gap-3 cursor-pointer mb-4 md:mb-0">
             <img 
-              src="/LOGO.png" 
+              src="/logo-icon.png" 
               alt="TOP DJ CRATES Logo" 
+              width={40}
+              height={40}
               style={{ width: '40px', height: '40px' }}
             />
             <span className="text-2xl font-bold text-white">

@@ -15,10 +15,10 @@ export default function BlogPage({ posts = [] }) {
   return (
     <>
       <Head>
-        <title>DJ Crates Blog — Mixing Guides, Genre Blueprints & 2026 Crate Releases | TOP DJ CRATES</title>
+        <title>DJ Crates Blog — Mixing Guides, BPM Blueprints &amp; Crate Releases | TOP DJ CRATES</title>
         <meta
           name="description"
-          content="Read practical DJ mixing guides, BPM transition blueprints, and 2026 crate spotlights for Afro House, Amapiano, Tech House, Melodic House, Funk/Disco, Reggaeton, and Arabic/Oriental DJs."
+          content="Read practical DJ mixing guides, BPM transition blueprints, and crate spotlights for Afro House, Amapiano, Tech House, Melodic House, Indie Dance, Funk/Disco, Reggaeton, and Arabic/Oriental DJs."
         />
         <meta
           name="keywords"
@@ -29,16 +29,16 @@ export default function BlogPage({ posts = [] }) {
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://topdjcrates.com/blog" />
-        <meta property="og:title" content="DJ Crates Blog — Mixing Guides & 2026 Crate Releases | TOP DJ CRATES" />
-        <meta property="og:description" content="Practical DJ mixing guides, BPM transition blueprints, and 2026 crate spotlights for working club, lounge, and event DJs." />
+        <meta property="og:title" content="DJ Crates Blog — Mixing Guides &amp; Crate Releases | TOP DJ CRATES" />
+        <meta property="og:description" content="Practical DJ mixing guides, BPM transition blueprints, and crate spotlights for working club, lounge, and event DJs." />
         <meta property="og:image" content="https://topdjcrates.com/LOGO.png" />
         <meta property="og:site_name" content="TOP DJ CRATES" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://topdjcrates.com/blog" />
-        <meta name="twitter:title" content="DJ Crates Blog — Mixing Guides & 2026 Crate Releases | TOP DJ CRATES" />
-        <meta name="twitter:description" content="Practical DJ mixing guides, BPM transition blueprints, and 2026 crate spotlights for working club, lounge, and event DJs." />
+        <meta name="twitter:title" content="DJ Crates Blog — Mixing Guides &amp; Crate Releases | TOP DJ CRATES" />
+        <meta name="twitter:description" content="Practical DJ mixing guides, BPM transition blueprints, and crate spotlights for working club, lounge, and event DJs." />
         <meta name="twitter:image" content="https://topdjcrates.com/LOGO.png" />
 
         {/* Blog Collection Structured Data */}
@@ -110,6 +110,8 @@ export default function BlogPage({ posts = [] }) {
                     <img
                       src={post.image}
                       alt={post.imageAlt || post.title}
+                      width={1024}
+                      height={1024}
                       className="w-full aspect-video object-cover"
                       loading="lazy"
                     />

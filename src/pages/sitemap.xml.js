@@ -1,5 +1,6 @@
 import { musicPacks } from '@/data/musicPacks';
 import { videomusicPacks } from '@/data/videomusicPacks';
+import { GENRES } from '@/data/genres';
 import { getSortedPostsMeta } from '@/lib/posts';
 
 const BASE_URL = 'https://topdjcrates.com';
@@ -29,6 +30,19 @@ function generateSiteMap(packs, videoPacks, posts) {
            <lastmod>${stableLastMod}</lastmod>
            <changefreq>weekly</changefreq>
            <priority>${path === '' ? '1.0' : '0.8'}</priority>
+       </url>
+     `;
+       })
+       .join('')}
+     <!-- Genre Hub URLs -->
+     ${GENRES
+       .map(({ slug }) => {
+         return `
+       <url>
+           <loc>${BASE_URL}/crates/${slug}</loc>
+           <lastmod>${stableLastMod}</lastmod>
+           <changefreq>weekly</changefreq>
+           <priority>0.9</priority>
        </url>
      `;
        })

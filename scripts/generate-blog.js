@@ -38,6 +38,8 @@ const BRAVE_URL = 'https://api.search.brave.com/res/v1/web/search';
 const POSTS_DIR = path.join(process.cwd(), 'src', 'posts');
 const IMAGES_DIR = path.join(process.cwd(), 'public', 'images');
 const CATALOGUE_FILE = path.join(process.cwd(), 'src', 'data', 'musicPacks.js');
+const VIDEO_CATALOGUE_FILE = path.join(process.cwd(), 'src', 'data', 'videomusicPacks.js');
+const CURRENT_YEAR = new Date().getUTCFullYear();
 
 // Public base URL, used to build absolute links to crates inside articles.
 const SITE_URL = 'https://topdjcrates.com';
@@ -103,46 +105,56 @@ function setActionOutput(key, value) {
 // ---------------------------------------------------------------------------
 
 /**
- * Reads src/data/musicPacks.js and pulls out every crate's id, title and genre.
- * The catalogue is ALWAYS current: add a crate to the site and the next blog
- * post can link to it, with no code change here ever again.
+ * Reads src/data/musicPacks.js and src/data/videomusicPacks.js and pulls out
+ * every crate's id, title and genre.
  * Never throws — on failure we write the article without product links.
  */
+function parsePacksFromFile(filePath, urlPrefix, defaultGenre) {
+  if (!fs.existsSync(filePath)) return [];
+
+  let source;
+  try {
+    source = fs.readFileSync(filePath, 'utf8');
+  } catch (error) {
+    warn(`Could not read ${filePath} (${error.message}).`);
+    return [];
+  }
+
+  const items = [];
+  for (const chunk of source.split(/\n  \{\s*\n/)) {
+    const id = chunk.match(/^\s*id:\s*(\d+)\s*,/m);
+    const title = chunk.match(/^\s*title:\s*(["'])(.+?)\1\s*,/m);
+    const genre = chunk.match(/^\s*genre:\s*(["'])(.+?)\1\s*,/m);
+    if (!id || !title) continue;
+
+    items.push({
+      id: id[1],
+      title: title[2].trim(),
+      genre: genre ? genre[2].trim() : defaultGenre,
+      url: `${SITE_URL}${urlPrefix}?crate=${id[1]}`,
+    });
+  }
+  return items;
+}
+
 function loadCatalogue() {
   if (!fs.existsSync(CATALOGUE_FILE)) {
     warn(`Catalogue not found at ${CATALOGUE_FILE} — writing without product links.`);
     return [];
   }
 
-  let source;
-  try {
-    source = fs.readFileSync(CATALOGUE_FILE, 'utf8');
-  } catch (error) {
-    warn(`Could not read the catalogue (${error.message}) — writing without product links.`);
-    return [];
-  }
+  const rawItems = [
+    ...parsePacksFromFile(CATALOGUE_FILE, '/music', 'Unspecified'),
+    ...parsePacksFromFile(VIDEO_CATALOGUE_FILE, '/video-dj-crates', 'Video DJ / VJ Crates'),
+  ];
 
   const crates = [];
   const seen = new Set();
-
-  for (const chunk of source.split(/\n  \{\s*\n/)) {
-    const id = chunk.match(/^\s*id:\s*(\d+)\s*,/m);
-    const title = chunk.match(/^\s*title:\s*(["'])(.+?)\1\s*,/m);
-    const genre = chunk.match(/^\s*genre:\s*(["'])(.+?)\1\s*,/m);
-
-    if (!id || !title) continue;
-
-    const cleanTitle = title[2].trim();
-    const key = `${id[1]}|${cleanTitle}`;
+  for (const item of rawItems) {
+    const key = `${item.url}|${item.title}`;
     if (seen.has(key)) continue;
     seen.add(key);
-
-    crates.push({
-      id: id[1],
-      title: cleanTitle,
-      genre: genre ? genre[2].trim() : 'Unspecified',
-      url: `${SITE_URL}/music?crate=${id[1]}`,
-    });
+    crates.push(item);
   }
 
   return crates;
@@ -398,19 +410,20 @@ BRAND VOICE — follow this precisely:
 KEYWORD STRATEGY — this is grounded in our real Google Search Console data, not guesswork:
 - Our site ALREADY ranks well (position 2-5 on Google) for generic, high-intent, buyer-ready phrases: "dj crates", "dj crates for sale", "dj crates download", "dj music crates". These phrases convert. Use natural variations of them somewhere in every post (title, intro, or headings) — e.g. "Afro House DJ Crates for Sale", "Amapiano DJ Pack Download".
 - Our site currently has ZERO search visibility for genre-specific terms (afro house, amapiano, tech house, etc.) despite writing about them daily. This is the real opportunity: every post should combine a SPECIFIC genre/technique keyword with one of the proven buyer-intent phrases above, rather than a generic trend headline alone.
-- Prefer titles shaped like: "[Genre/technique] + [DJ crates/pack/download] + [for sale/download/2026]" over vague trend-chasing titles. Concrete example of the right shape: "Amapiano DJ Crates for Sale: The 2026 Log Drum Essentials" beats "Why Amapiano Is Taking Over 2026".
+- Prefer titles shaped like: "[Genre/technique] + [DJ crates/pack/download] + [${CURRENT_YEAR}]" over vague trend-chasing titles. Keep every frontmatter title concise (**under 60 characters**) so Google never truncates it in search results. Concrete example: "Amapiano DJ Crates: ${CURRENT_YEAR} Log Drum Download" (44 chars).
+- Keep the frontmatter excerpt between **135 and 155 characters** so the full meta description shows cleanly in Google without getting cut off.
 - Always naturally work in the words "DJ crates", "DJ pack", or "download" at least once in the title or first paragraph — these are the words people actually search, confirmed from live data.
 
 STRICT TOPIC & CATALOGUE RULE — NON-NEGOTIABLE:
-- It is STRICTLY FORBIDDEN to generate a post about a music genre or crate for sale that does NOT exist on our website in OUR LIVE CATALOGUE (sourced from src/data/musicPacks.js).
+- It is STRICTLY FORBIDDEN to generate a post about a music genre or crate for sale that does NOT exist on our website in OUR LIVE CATALOGUE (sourced from src/data/musicPacks.js and src/data/videomusicPacks.js).
 - Never advertise or title an article "[Genre] DJ Crates for Sale" unless that exact genre or crate is actually sold in OUR LIVE CATALOGUE below. Writing about genres we do not sell (e.g. Drum & Bass, UK Garage, Drift Phonk, Bhangra, Gqom, Singeli, Corridos, Trance, Dubstep, etc.) is completely forbidden.
-- Every single post MUST be centered on a music genre or specific crate title that already exists in OUR LIVE CATALOGUE (such as Afro House, Amapiano, Afrobeats & Shatta, Tech House, Melodic House, Funk / Disco House, 80s Revibe, Indie Dance / Dark Disco, Organic / Downtempo, Latin House / Latino House, Reggaeton, Arabic / Oriental / Rakkas, Soca, Russian Remixes, R&B / Hip Hop, Bollywood, Dance Mashups & Edits, DJ Transitions, or Wedding Anthems).
+- Every single post MUST be centered on a music genre or specific crate title that already exists in OUR LIVE CATALOGUE (such as Afro House, Amapiano, Afrobeats & Shatta, Tech House, Melodic House, Funk / Disco House, Indie Dance / Dark Disco, Organic / Downtempo, Latin House / Latino House, Reggaeton, Arabic / Oriental / Rakkas, Soca, Russian Remixes, R&B / Hip Hop, Bollywood, Dance Mashups & Edits, DJ Transitions, Wedding Anthems, or Video DJ / VJ Crates).
 - To keep daily posts fresh without ever leaving our real catalogue, find new practical angles around the crates we actually sell: deep-dive spotlights on specific crate titles in OUR LIVE CATALOGUE, warm-up to peak-time programming within an existing genre, cross-genre transitions between two crates we sell, harmonic/BPM mixing guides for our crates, or event/venue set preparation using our actual crates.
 
 LINKING TO OUR CRATES — every post must earn its keep commercially:
-- You will be given OUR LIVE CATALOGUE: the real crate titles we currently sell, with their exact URLs. It is regenerated from src/data/musicPacks.js on every run, so it is always accurate. Never invent a crate title or URL that is not on that list.
+- You will be given OUR LIVE CATALOGUE: the real crate titles we currently sell, with their exact URLs (including audio crates on /music?crate=ID and Video DJ crates on /video-dj-crates?crate=ID). It is regenerated from the store on every run, so it is always accurate. Never invent a crate title or URL that is not on that list.
 - Wherever a crate on that list fits the topic, link to it inline using its EXACT title as the link text, in normal Markdown: [TOP AMAPIANO 2026](https://topdjcrates.com/music?crate=1017). Weave links into the body where they help the reader, not dumped in a block at the end.
-- Every article MUST link to 2-4 real crates from OUR LIVE CATALOGUE that directly match the article's genre/topic, plus at least one link to https://topdjcrates.com/music.
+- Every article MUST link to 2-4 real crates from OUR LIVE CATALOGUE that directly match the article's genre/topic, plus at least one link to https://topdjcrates.com/music (or https://topdjcrates.com/video-dj-crates for VJ video topics).
 - Naming our real crate titles in the prose (and in headings or titles when natural) is mandatory: it puts our exact product names into Google's index.
 
 RESEARCH:

@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import MusicCard from '@/components/MusicCard';
 import FAQ from '@/components/FAQ';
 import { musicPacks as initialMusicPacks } from '@/data/musicPacks';
+import { GENRES } from '@/data/genres';
 
 export default function MusicPage({
   musicPacks = [],
@@ -134,7 +136,26 @@ export default function MusicPage({
         'priceCurrency': 'USD',
         'price': pack.discountedPrice.toFixed(2),
         'availability': 'https://schema.org/InStock',
-        'priceValidUntil': new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0] // Valid for 1 year
+        'itemCondition': 'https://schema.org/NewCondition',
+        'priceValidUntil': new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
+        'shippingDetails': {
+          '@type': 'OfferShippingDetails',
+          'shippingRate': {
+            '@type': 'MonetaryAmount',
+            'value': '0',
+            'currency': 'USD'
+          },
+          'deliveryTime': {
+            '@type': 'ShippingDeliveryTime',
+            'handlingTime': { '@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY' },
+            'transitTime': { '@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY' }
+          }
+        },
+        'hasMerchantReturnPolicy': {
+          '@type': 'MerchantReturnPolicy',
+          'applicableCountry': 'US',
+          'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted'
+        }
       }
     }));
 
@@ -281,8 +302,21 @@ export default function MusicPage({
           ) : (
             <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-4">The Best DJ Crates Online</h1>
           )}
-          <p className="text-lg md:text-xl text-text max-w-2xl mx-auto">High-quality, curated music for professional DJs. Stop searching and start playing.</p>
+          <p className="text-lg md:text-xl text-text max-w-2xl mx-auto">Curated DJ crates for sale in uncompressed WAV &amp; 320kbps MP3. Stop searching and start playing.</p>
         </section>
+
+        {/* --- DEDICATED GENRE PAGES (CRAWLABLE HUB LINKS) --- */}
+        <div className="flex flex-wrap justify-center gap-2 max-w-5xl mx-auto mb-10">
+          {GENRES.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/crates/${g.slug}`}
+              className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-zinc-900/80 text-gray-300 border border-zinc-800 hover:border-gold/60 hover:text-gold transition-colors"
+            >
+              {g.name}
+            </Link>
+          ))}
+        </div>
 
         {/* --- GENRE FILTER --- */}
         <div className="flex justify-center mb-16 px-4">

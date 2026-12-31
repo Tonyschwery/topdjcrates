@@ -1851,7 +1851,7 @@ export const musicPacks = [
     tracklistUrl: "/tracklists/TOPAFROHOUSE7.html",
     originalPrice: 35,
     geoMetadata: {
-      genre: "Afro House",
+      genre: "Afro-House",
       trackCount: "95",
       fileFormats: ["WAV", "MP3"],
       targetAudience: ["Professional DJs", "Club DJs"],

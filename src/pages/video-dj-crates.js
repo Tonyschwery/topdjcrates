@@ -140,7 +140,26 @@ export default function VideoCratesPage({
         'priceCurrency': 'USD',
         'price': pack.discountedPrice.toFixed(2),
         'availability': 'https://schema.org/InStock',
-        'priceValidUntil': new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0]
+        'itemCondition': 'https://schema.org/NewCondition',
+        'priceValidUntil': new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
+        'shippingDetails': {
+          '@type': 'OfferShippingDetails',
+          'shippingRate': {
+            '@type': 'MonetaryAmount',
+            'value': '0',
+            'currency': 'USD'
+          },
+          'deliveryTime': {
+            '@type': 'ShippingDeliveryTime',
+            'handlingTime': { '@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY' },
+            'transitTime': { '@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY' }
+          }
+        },
+        'hasMerchantReturnPolicy': {
+          '@type': 'MerchantReturnPolicy',
+          'applicableCountry': 'US',
+          'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted'
+        }
       }
     }));
 

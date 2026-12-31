@@ -50,6 +50,6 @@ Search "Jersey Club pack" and you'll find plenty of massive, uncurated dumps —
 
 You don't need 900 tracks. You need the 30 that are actually club-tested, tagged correctly, and edited with a real DJ's transition in mind — proper Camelot keys, accurate BPM, clean intros and outros, acapella outs where they matter for live blends.
 
-That's the whole premise behind TOP DJ CRATES. Every Jersey Club pack we build is **handpicked, not scraped** — high-quality WAV files with the intro edits and outro structure already done, so you drag, drop, and play instead of hunting through a folder at soundcheck. Load it once. Own it forever. No subscription, no algorithm deciding what stays in your library.
+That's the whole premise behind [TOP DJ CRATES](https://topdjcrates.com/music). To bridge fast open-format tempo shifts and drop crowd-ready club edits around those tempos, pair [TOP DJ TRANSITIONS 2026](https://topdjcrates.com/music?crate=1007), [TOP DANCE MASHUP & EDITS 2026](https://topdjcrates.com/music?crate=1006), and [Top R&B /Hip Hop # 2](https://topdjcrates.com/music?crate=8) — high-quality WAV files with intro edits and outro structure already done, so you drag, drop, and play instead of hunting through a folder at soundcheck. Load it once. Own it forever. No subscription, no algorithm deciding what stays in your library.
 
 Jersey Club isn't a phase you can skip this year. Build the crate right the first time.

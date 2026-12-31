@@ -39,6 +39,8 @@ const FeaturedCratesCarousel = ({ musicPacks }) => {
               <img
                 src={pack.cover}
                 alt={`${pack.title} — ${pack.geoMetadata?.genre || 'Curated'} DJ Crate (WAV & MP3)`}
+                width={800}
+                height={800}
                 loading="lazy"
                 className="w-full h-auto object-cover group-hover:opacity-80 transition-opacity"
               />
